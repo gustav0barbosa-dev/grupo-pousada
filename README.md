@@ -102,14 +102,6 @@ classDiagram
         +calcular_hospedagem(noites: int) float
     }
 
-    class Legenda {
-        Texto cinza = propriedade (@property)
-        lida sem parênteses (ex: reserva.noites)
-        (set) = tem setter que valida e lança DadoInvalido
-        # protegido (atributos _x) + público
-        Sublinhado = constante de classe
-    }
-
     Quarto <|-- Standard
     Quarto <|-- Luxo
     Quarto <|-- Suite
@@ -117,16 +109,10 @@ classDiagram
     Reserva "1" *-- "1" Hospede : compõe
     Reserva "1" *-- "1" Quarto : compõe
 
-    classDef reserva fill:#eeeeff,stroke:#aaaacc,color:#333
-    classDef legenda fill:#ffffff,stroke:#777,color:#333
+    note "LEGENDA\nTexto cinza = propriedade @property, lida sem parênteses\nset = tem setter que valida e lança DadoInvalido\n# = protegido, atributos _x\n+ = público\n$ = constante de classe"
 
-    class Reserva reserva
-    class Hospede reserva
-    class Quarto reserva
-    class Standard reserva
-    class Luxo reserva
-    class Suite reserva
-    class Legenda legenda
+    classDef base fill:#eeeeff,stroke:#aaaacc,color:#333
+    class Reserva,Hospede,Quarto,Standard,Luxo,Suite base
 ```
 
 Leitura do diagrama: `Quarto` é a classe abstrata da hierarquia e define o
