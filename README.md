@@ -13,16 +13,14 @@ em arquivos JSON. Não utiliza banco de dados.
 Tema: **Pousada** (`Quarto → Standard, Luxo, Suite`; `Reserva` compõe
 `Quarto` e `Hóspede`).
 
-| Regra | Descrição |
-|---|---|
-| RN01 | A diária depende do tipo do quarto: Standard R$ 180,00, Luxo R$ 320,00 e Suíte R$ 550,00. |
-| RN02 | O valor total da reserva é `diária × noites`. Na Suíte, o cálculo polimórfico acrescenta 10% de taxa de serviço. |
-| RN03 | A capacidade máxima é de 2 hóspedes no Standard, 3 no Luxo e 4 na Suíte. |
-| RN04 | Duas reservas do mesmo quarto não podem se sobrepor. O intervalo é tratado como `[check-in, check-out)`, então uma reserva que termina no dia em que outra começa não conflita. |
-| RN05 | O check-out precisa ser posterior ao check-in, garantindo pelo menos uma diária. |
-| RN06 | O número do quarto precisa ser positivo e único. |
-| RN07 | O hóspede precisa ter nome, CPF com 11 dígitos (não pode ser uma sequência repetida) e telefone com pelo menos 8 dígitos. O CPF é normalizado para apenas números. |
-| RN08 | Um quarto que possui reservas não pode ser removido nem ter o tipo alterado. |
+Os valores abaixo são constantes de classe no código. Os valores de diária e capacidade foram escolhidos pelo grupo, tomando como referência uma pousada de pequeno porte, com preço crescente conforme o conforto.
+
+| Código | Regra do tema | Valor escolhido pelo grupo | Motivo |
+|---|---|---|---|
+| RN01 | A diária depende do tipo do quarto. | Standard: R$ 180,00; Luxo: R$ 320,00; Suíte: R$ 550,00. | Preço crescente com o conforto; cada filha guarda o próprio valor em `VALOR_DIARIA`. |
+| RN02 | O `valor_total()` da reserva é polimórfico: diária × noites, e a Suíte cobra taxa de serviço. | Taxa da Suíte: 10% (`TAXA_SERVICO = 0.10`). | A Suíte inclui serviços extras; a taxa fica só na filha que a cobra, sem `if` no cálculo. |
+| RN03 | Cada tipo de quarto tem uma capacidade máxima de hóspedes. | Standard: 2; Luxo: 3; Suíte: 4. | Corresponde ao tamanho e às camas de cada tipo de quarto. |
+| RN04 | Duas reservas do mesmo quarto não se sobrepõem. | Intervalo (check-in, check-out): o check-out no dia do check-in de outra reserva é permitido. | Na prática, um hóspede sai pela manhã e outro entra à tarde; só períodos que realmente se cruzam conflitam. |
 
 ## Diagrama de classes
 
