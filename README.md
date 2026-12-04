@@ -28,51 +28,8 @@ Tema: **Pousada** (`Quarto → Standard, Luxo, Suite`; `Reserva` compõe
 
 ```mermaid
 classDiagram
-    class Quarto {
-        <<abstract>>
-        -int _id
-        -int _numero
-        +str TIPO$
-        +int CAPACIDADE_MAXIMA$
-        +float VALOR_DIARIA$
-        +int id
-        +int numero
-        +str tipo
-        +int capacidade
-        +float valor_diaria
-        +str descricao
-        +validar_capacidade(quantidade)
-        +calcular_hospedagem(noites)* float
-    }
-    class Standard {
-        +TIPO = standard
-        +CAPACIDADE_MAXIMA = 2
-        +VALOR_DIARIA = 180.0
-        +calcular_hospedagem(noites) float
-    }
-    class Luxo {
-        +TIPO = luxo
-        +CAPACIDADE_MAXIMA = 3
-        +VALOR_DIARIA = 320.0
-        +calcular_hospedagem(noites) float
-    }
-    class Suite {
-        +TIPO = suite
-        +CAPACIDADE_MAXIMA = 4
-        +VALOR_DIARIA = 550.0
-        +TAXA_SERVICO = 0.10
-        +calcular_hospedagem(noites) float
-    }
-    class Hospede {
-        -int _id
-        -str _nome
-        -str _cpf
-        -str _telefone
-        +str nome
-        +str cpf
-        +str cpf_formatado
-        +str telefone
-    }
+    direction TB
+
     class Reserva {
         -int _id
         -Quarto _quarto
@@ -80,16 +37,96 @@ classDiagram
         -date _checkin
         -date _checkout
         -int _quantidade_hospedes
-        +int noites
-        +float valor_total()
-        +bool conflita_com(outra)
+        +id() int
+        +quarto() Quarto
+        +hospede() Hospede
+        +checkin() date
+        +checkout() date
+        +quantidade_hospedes() int
+        +noites() int
+        +valor_total() float
+        +validar_periodo_sem_conflito() void
+        +confirma_com(outra: Reserva) bool
+    }
+
+    class Hospede {
+        -int _id
+        -str _nome
+        -str _cpf
+        -str _telefone
+        +id() int
+        +nome() str
+        +cpf() str
+        +cpf_formatado() str
+        +telefone() str
+    }
+
+    class Quarto {
+        <<abstract>>
+        -int _id
+        -int _numero
+        +str TIPO$
+        +int CAPACIDADE_MAXIMA$
+        +float VALOR_DIARIA$
+        +id() int
+        +numero() int
+        +tipo() str
+        +capacidade() int
+        +valor_diaria() float
+        +descricao() str
+        +validar_capacidade(quantidade: int) void
+        +valor_base(noites: int) float
+        +calcular_hospedagem(noites: int)* float
+    }
+
+    class Standard {
+        +str TIPO$ = "standard"
+        +int CAPACIDADE_MAXIMA$ = 2
+        +float VALOR_DIARIA$ = 180.00
+        +calcular_hospedagem(noites: int) float
+    }
+
+    class Luxo {
+        +str TIPO$ = "luxo"
+        +int CAPACIDADE_MAXIMA$ = 3
+        +float VALOR_DIARIA$ = 320.00
+        +calcular_hospedagem(noites: int) float
+    }
+
+    class Suite {
+        +str TIPO$ = "suite"
+        +int CAPACIDADE_MAXIMA$ = 4
+        +float VALOR_DIARIA$ = 550.00
+        +float TAXA_SERVICO$ = 0.10
+        +calcular_hospedagem(noites: int) float
+    }
+
+    class Legenda {
+        Texto cinza = propriedade (@property)
+        Italico = parametros (ex: reserva.noites)
+        set = tem setter que valida na hora
+        Protegido = atributos (_x) + publico
+        Sublinhado = constante de classe
     }
 
     Quarto <|-- Standard
     Quarto <|-- Luxo
     Quarto <|-- Suite
+
     Reserva *-- "1" Quarto : compõe
     Reserva *-- "1" Hospede : compõe
+
+    classDef reserva fill:#eeeeff,stroke:#aaaacc,color:#333
+    classDef hospede fill:#eeeeff,stroke:#aaaacc,color:#333
+    classDef quarto fill:#eeeeff,stroke:#aaaacc,color:#333
+    classDef filhos fill:#eeeeff,stroke:#aaaacc,color:#333
+    classDef legenda fill:#ffffff,stroke:#777,color:#333
+
+    class Reserva reserva
+    class Hospede hospede
+    class Quarto quarto
+    class Standard,Luxo,Suite filhos
+    class Legenda legenda
 ```
 
 Leitura do diagrama: `Quarto` é a classe abstrata da hierarquia e define o
