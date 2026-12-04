@@ -109,10 +109,8 @@ classDiagram
     Reserva "1" *-- "1" Hospede : compõe
     Reserva "1" *-- "1" Quarto : compõe
 
-    note "LEGENDA\nTexto cinza = propriedade @property, lida sem parênteses\nset = tem setter que valida e lança DadoInvalido\n# = protegido, atributos _x\n+ = público\n$ = constante de classe"
-
     classDef base fill:#eeeeff,stroke:#aaaacc,color:#333
-    class Reserva,Hospede,Quarto,Standard,Luxo,Suite base
+    cssClass "Reserva,Hospede,Quarto,Standard,Luxo,Suite" base
 ```
 
 Leitura do diagrama: `Quarto` é a classe abstrata da hierarquia e define o
