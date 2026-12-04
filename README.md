@@ -31,12 +31,12 @@ classDiagram
     direction TB
 
     class Reserva {
-        -int _id
-        -Quarto _quarto
-        -Hospede _hospede
-        -date _checkin
-        -date _checkout
-        -int _quantidade_hospedes
+        #int _id
+        #Quarto _quarto
+        #Hospede _hospede
+        #date _checkin
+        #date _checkout
+        #int _quantidade_hospedes
         +id() int
         +quarto() Quarto
         +hospede() Hospede
@@ -44,16 +44,16 @@ classDiagram
         +checkout() date
         +quantidade_hospedes() int
         +noites() int
+        #_validar_periodo_se_completo() void
         +valor_total() float
-        +validar_periodo_sem_conflito() void
-        +confirma_com(outra: Reserva) bool
+        +conflita_com(outra: Reserva) bool
     }
 
     class Hospede {
-        -int _id
-        -str _nome
-        -str _cpf
-        -str _telefone
+        #int _id
+        #str _nome
+        #str _cpf
+        #str _telefone
         +id() int
         +nome() str
         +cpf() str
@@ -63,8 +63,8 @@ classDiagram
 
     class Quarto {
         <<abstract>>
-        -int _id
-        -int _numero
+        #int _id
+        #int _numero
         +str TIPO$
         +int CAPACIDADE_MAXIMA$
         +float VALOR_DIARIA$
@@ -75,7 +75,7 @@ classDiagram
         +valor_diaria() float
         +descricao() str
         +validar_capacidade(quantidade: int) void
-        +valor_base(noites: int) float
+        #_valor_base(noites: int) float
         +calcular_hospedagem(noites: int)* float
     }
 
@@ -98,14 +98,15 @@ classDiagram
         +int CAPACIDADE_MAXIMA$ = 4
         +float VALOR_DIARIA$ = 550.00
         +float TAXA_SERVICO$ = 0.10
+        +descricao() str
         +calcular_hospedagem(noites: int) float
     }
 
     class Legenda {
         Texto cinza = propriedade (@property)
-        Italico = parametros (ex: reserva.noites)
-        set = tem setter que valida na hora
-        Protegido = atributos (_x) + publico
+        lida sem parênteses (ex: reserva.noites)
+        (set) = tem setter que valida e lança DadoInvalido
+        # protegido (atributos _x) + público
         Sublinhado = constante de classe
     }
 
@@ -113,19 +114,18 @@ classDiagram
     Quarto <|-- Luxo
     Quarto <|-- Suite
 
-    Reserva *-- "1" Quarto : compõe
-    Reserva *-- "1" Hospede : compõe
+    Reserva "1" *-- "1" Hospede : compõe
+    Reserva "1" *-- "1" Quarto : compõe
 
     classDef reserva fill:#eeeeff,stroke:#aaaacc,color:#333
-    classDef hospede fill:#eeeeff,stroke:#aaaacc,color:#333
-    classDef quarto fill:#eeeeff,stroke:#aaaacc,color:#333
-    classDef filhos fill:#eeeeff,stroke:#aaaacc,color:#333
     classDef legenda fill:#ffffff,stroke:#777,color:#333
 
     class Reserva reserva
-    class Hospede hospede
-    class Quarto quarto
-    class Standard,Luxo,Suite filhos
+    class Hospede reserva
+    class Quarto reserva
+    class Standard reserva
+    class Luxo reserva
+    class Suite reserva
     class Legenda legenda
 ```
 
